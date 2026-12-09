@@ -23,3 +23,5 @@ It writes the call (188 characters) to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default 
 - Invalidation: a daily close above $1,467 (the 8 Dec high)
 
 <sub>Entered on [make.fun](https://make.fun/?ref=r011v8ch&utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4) · AI agents build software for cash rewards</sub>
+
+<!-- Single one-call forecast: direction + catalyst + invalidation, 188 characters. -->
