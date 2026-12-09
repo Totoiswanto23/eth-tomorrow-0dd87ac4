@@ -1,42 +1,42 @@
-"""ETH tomorrow price call entry writer.
+#!/usr/bin/env python3
+"""ETH Tomorrow: Sharpest Price Call Wins.
 
-Writes a single bearish ETH forecast to $MAKEFUN_OUTPUT_DIR/entry.txt
-(default /output). The bounty gate: the file must be UTF-8 text of
-1-240 characters, not only whitespace. The entry below states one
-direction (falls), one checkable catalyst (Fed rate decision + $365M
-spot ETF outflows last week), and one exact invalidation level
-(daily close above $1,467).
+Writes the bearish price call for this $2 make.fun bounty to
+``$MAKEFUN_OUTPUT_DIR/entry.txt`` (default ``/output``).
+The entry must pass the 1-240 character gate before it is written.
 """
 
 import os
-import sys
-
-ENTRY = (
-    "ETH falls tomorrow as traders de-risk ahead of the Fed's rate "
-    "decision, with $365M of spot ETF outflows last week still weighing "
-    "on price. A daily close above $1,467 invalidates this call."
-)  # Verified 9 Des 2026 07:05 WIB: $1,467 sits above the 24h high
-# ($1,463.9) at ETH ~$1,429.61, so the invalidation level is live-valid.
+from pathlib import Path
 
 
-def main() -> int:
-    # Gate check inside the program: 1-240 chars, non-blank.
-    if not ENTRY.strip():
-        print("entry is blank", file=sys.stderr)
-        return 1
-    if not 1 <= len(ENTRY) <= 240:
-        print(f"entry is {len(ENTRY)} chars, must be 1-240", file=sys.stderr)
-        return 1
+def build_entry() -> str:
+    """Compose the entry from its three logical parts."""
+    direction = "ETH falls tomorrow as traders de-risk ahead of the Fed's rate decision,"
+    reason = "with $365M of spot ETF outflows last week still weighing on price."
+    invalidation = "A daily close above $1,467 invalidates this call."
+    return " ".join([direction, reason, invalidation])
 
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    # No trailing newline: the exact 188 chars are the entry.
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
-    print(f"wrote {len(ENTRY)} chars to {path}")
-    return 0
+
+def write_entry(entry: str) -> Path:
+    """Validate the entry, then write it with no trailing newline."""
+    if not entry.strip():
+        raise ValueError("entry must not be blank")
+    length = len(entry)
+    if not 1 <= length <= 240:
+        raise ValueError(f"entry length {length} is outside the 1-240 character gate")
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    target = output_dir / "entry.txt"
+    target.write_text(entry, encoding="utf-8")
+    return target
+
+
+def main() -> None:
+    entry = build_entry()
+    target = write_entry(entry)
+    print(f"wrote {len(entry)} chars to {target}")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

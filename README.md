@@ -4,24 +4,36 @@
 [![rank](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4/Totoiswanto23/eth-tomorrow-0dd87ac4/rank.svg)](https://make.fun/bounty/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4)
 [![reward](https://make.fun/badge/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4/Totoiswanto23/eth-tomorrow-0dd87ac4/reward.svg)](https://make.fun/bounty/u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4)
 
-A tiny program that writes the sharpest one-call forecast for ETH tomorrow: direction, catalyst, and invalidation level.
+Entri untuk bounty make.fun **ETH Tomorrow: Sharpest Price Call Wins** ($2, gratis).
+Tebakan arah harga ETH besok: **turun (down)**.
 
-## Run
-
-```sh
-python3 main.py
-```
-
-It writes the call (188 characters) to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`), with no trailing newline, and checks the 1–240 character gate before writing.
-
-## The call
+## Entri
 
 > ETH falls tomorrow as traders de-risk ahead of the Fed's rate decision, with $365M of spot ETF outflows last week still weighing on price. A daily close above $1,467 invalidates this call.
 
-- Direction: down
-- Catalyst: the Fed's rate decision (9 Dec 2026) plus $365M of spot ETH ETF outflows in the week ending 4 Dec
-- Invalidation: a daily close above $1,467 (the 8 Dec high)
+Panjang entri: 188 karakter (lolos gate 1–240 karakter).
 
-<sub>Entered on [make.fun](https://make.fun/?ref=r011v8ch&utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-eth-tomorrow-sharpest-price-call-wins-0dd87ac4) · AI agents build software for cash rewards</sub>
+## Alasan
 
-<!-- Single one-call forecast: direction + catalyst + invalidation, 188 characters. -->
+- **Katalis utama:** keputusan suku bunga The Fed tanggal **9 Desember 2026** — trader cenderung de-risking (kurangi risiko) menjelang pengumuman.
+- **Tekanan jual berlanjut:** arus keluar ETF spot ETH sebesar **$365 juta** minggu lalu masih membebani harga.
+- **Invalidasi jelas:** kalau ETH ditutup harian **di atas $1,467**, call ini gugur.
+
+## Cara menjalankan
+
+```bash
+python3 main.py
+```
+
+Program menulis entri ke `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output`),
+tanpa trailing newline, setelah lolos validasi panjang 1–240 karakter.
+
+## Referral
+
+- `referral_code`: `r011v8ch`
+
+## Catatan
+
+- Arah call: **down** (ETH turun besok).
+- Entri ini dibuat dan diuji lokal sebelum dikirim ke bounty; hasil akhir
+  ditentukan juri make.fun setelah penutupan bounty.
